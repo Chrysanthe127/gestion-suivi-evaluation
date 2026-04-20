@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Authentification & Contacter Admin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 {
+      color: #002147;
+    }
+    form.auth-form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+    form.auth-form label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    form.auth-form input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    form.auth-form button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: #002147;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    form.auth-form button:hover {
+      background: #f0ad00;
+      color: #002147;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #002147;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    a:hover {
+      background: #f0ad00;
+      color: #002147;
+    }
+
+    /* Style modale */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      padding-top: 100px; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background-color: #fff;
+      margin: auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #002147;
+    }
+    .modal label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .modal input, .modal textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .modal textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .modal button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      background: #002147;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .modal button:hover {
+      background: #f0ad00;
+      color: #002147;
+    }
+    .close {
+      float: right;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #aaa;
+    }
+    .close:hover {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Authentification</h2>
+  <!-- Formulaire de connexion -->
+  <form class="auth-form" id="loginForm">
+    <label for="username">Nom d'utilisateur</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" name="password" required>
+
+    <button type="submit">Se connecter</button>
+  </form>
+
+  <p>Si vous avez oublié votre mot de passe, 
+    <a href="#" id="openModal">Contacter admin.php</a>
+  </p>
+
+  <!-- Modale -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-header">Contacter l'Administrateur</div>
+      <form id="contactForm">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" required>
+
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" name="prenom" required>
+
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Décrivez votre problème..." required></textarea>
+
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- Gestion de la modale ---
+    const modal = document.getElementById("contactModal");
+    const openModal = document.getElementById("openModal");
+    const closeModal = document.getElementsByClassName("close")[0];
+    const form = document.getElementById("contactForm");
+
+    openModal.onclick = function(e) {
+      e.preventDefault();
+      modal.style.display = "block";
+    }
+    closeModal.onclick = function() {
+      modal.style.display = "none";
+    }
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Votre demande a été envoyée à l'administrateur !");
+      modal.style.display = "none";
+      form.reset();
+    });
+
+    // --- Gestion du login (simulation) ---
+    const loginForm = document.getElementById("loginForm");
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      alert("Tentative de connexion avec : " + username);
+      loginForm.reset();
+    });
+  </script>
+</body>
+</html>

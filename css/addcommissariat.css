@@ -1,0 +1,19 @@
+
+body {font-family: 'Roboto', sans-serif; background-color: #f2f7fa; margin: 0; padding: 40px 20px;}
+.container {max-width: 600px; background-color: #fff; padding: 30px; margin: auto; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);}
+h2 {text-align: center; color: #002147; margin-bottom: 30px;}
+label {display: block; margin: 15px 0 5px; font-weight: 600; color: #333;}
+input[type="text"], input[type="date"], textarea {width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; transition: border-color 0.3s ease;}
+input:focus, textarea:focus {border-color: #002147; outline: none;}
+button {background-color: #002147; color: white; border: none; padding: 12px 20px; font-size: 16px; border-radius: 6px; cursor: pointer; margin-top: 20px; width: 100%; transition: background-color 0.3s ease;}
+button:hover {background-color: #001730;}
+.top-buttons {margin-bottom: 25px; text-align: left;}
+.top-buttons a {background-color: #f0ad00; color: #002147; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; transition: background-color 0.3s ease;}
+.top-buttons a:hover {background-color: #e09c00;}
+.message {padding: 12px; border-radius: 6px; margin-top: 20px; font-weight: bold;}
+.error {background-color: #f8d7da; color: #721c24;}
+@media (max-width: 600px) {
+  .container {padding: 20px;}
+  button {font-size: 14px; padding: 10px;}
+}
+
